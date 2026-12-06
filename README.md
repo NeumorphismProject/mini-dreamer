@@ -382,3 +382,17 @@ export const useStore = create<Store>((set) => ({
 3. **遵循 Next.js App Router 规范**，正确区分服务端/客户端组件
 4. **使用 TypeScript** 进行类型安全开发
 5. **使用 `@/` 路径别名** 导入模块（已配置）
+
+## GameSaveCloudDisk Release 代理接口
+
+本站点（线上 `https://www.winvpet.top`）为 GameSaveCloudDisk 提供 GitHub Release 更新代理，解决国内直连 GitHub 下载更新包失败的问题。属**纯新增**接口，不影响现有任何功能。
+
+| 接口 | 说明 |
+|------|------|
+| `GET /api/gscd-release/latest` | 查询最新/指定版本 Release，返回已重写为本站的下载地址 |
+| `GET\|HEAD /api/gscd-release/download` | 代理下载 ZIP，透传 Range，返回 206 分片 |
+
+- 相关代码：`src/app/api/gscd-release/`、`src/lib/gscd-release.ts`
+- 完整说明：[Docs/GameSaveCloudDisk_Release代理接口_v1.0.0.md](Docs/GameSaveCloudDisk_Release代理接口_v1.0.0.md)
+- 可选环境变量见 `.env.example`：`GSCD_PROXY_BASE_URL`、`GITHUB_TOKEN`、`GSCD_PROXY_CHUNK_MB`、`GSCD_PROXY_MODE`
+- 设计要点：Serverless 单次响应体有上限，服务端把任意 Range 收敛为不超过 2MB 的分片（206 + Content-Range），客户端分段下载引擎据此自动续取，整包下载 / 断点续传 / sha256 校验均不受影响
