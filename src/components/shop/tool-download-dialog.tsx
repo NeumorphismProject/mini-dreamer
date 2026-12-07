@@ -42,7 +42,7 @@ interface ToolDownloadDialogProps {
   toolFile: ToolFile | null;
 }
 
-type RedirectType = 'quark' | 'baidu';
+type RedirectType = 'quark' | 'baidu' | 'xunlei';
 
 /**
  * 从网盘分享链接中提取验证码（提取码 / 访问码 / 密码）
@@ -69,16 +69,21 @@ export function ToolDownloadDialog({ open, onOpenChange, toolFile }: ToolDownloa
   const [redirectType, setRedirectType] = useState<RedirectType>('quark');
   const [tutorialOpen, setTutorialOpen] = useState(false);
 
-  // 三种下载方式的可用性（对应字段 trim 后非空才可用）
+  // 下载方式的可用性（对应字段 trim 后非空才可用）
   const hasNormalDownload = !!toolFile?.storage_key?.trim();
   const hasQuark = !!toolFile?.quark_link?.trim();
   const hasBaidu = !!toolFile?.baidu_link?.trim();
-  // 可用下载方式总数（普通下载 + 夸克网盘 + 百度网盘）
-  const availableCount = [hasNormalDownload, hasQuark, hasBaidu].filter(Boolean).length;
+  const hasXunlei = !!toolFile?.xunlei_link?.trim();
+  // 可用下载方式总数（普通下载 + 各网盘）
+  const availableCount = [hasNormalDownload, hasQuark, hasBaidu, hasXunlei].filter(Boolean).length;
   const hasAnyDownload = availableCount > 0;
 
   // 当前要跳转的网盘链接与提取码
-  const redirectUrl = redirectType === 'quark' ? (toolFile?.quark_link ?? '') : (toolFile?.baidu_link ?? '');
+  const redirectUrl = redirectType === 'quark'
+    ? (toolFile?.quark_link ?? '')
+    : redirectType === 'baidu'
+      ? (toolFile?.baidu_link ?? '')
+      : (toolFile?.xunlei_link ?? '');
   const redirectPassword = extractPassword(redirectUrl);
 
   const handleDownload = async () => {
@@ -127,8 +132,10 @@ export function ToolDownloadDialog({ open, onOpenChange, toolFile }: ToolDownloa
       handleDownload();
     } else if (hasQuark) {
       openRedirectDialog('quark');
-    } else {
+    } else if (hasBaidu) {
       openRedirectDialog('baidu');
+    } else {
+      openRedirectDialog('xunlei');
     }
   };
 
@@ -304,6 +311,19 @@ export function ToolDownloadDialog({ open, onOpenChange, toolFile }: ToolDownloa
                         <span>百度网盘</span>
                       </DropdownMenuItem>
                     )}
+
+                    {hasXunlei && (
+                      <DropdownMenuItem
+                        className="rounded-lg focus:bg-purple-500/15 focus:text-white cursor-pointer"
+                        onSelect={(e) => {
+                          e.preventDefault();
+                          openRedirectDialog('xunlei');
+                        }}
+                      >
+                        <Cloud className="h-4 w-4 text-orange-400" />
+                        <span>迅雷云盘</span>
+                      </DropdownMenuItem>
+                    )}
                   </DropdownMenuContent>
                 </DropdownMenu>
               ) : (
@@ -354,7 +374,12 @@ export function ToolDownloadDialog({ open, onOpenChange, toolFile }: ToolDownloa
               <ExternalLink className="h-7 w-7" />
             </div>
             <DialogTitle className="text-lg font-bold text-white">
-              即将跳转到{redirectType === 'quark' ? '夸克网盘' : '百度网盘'}
+              即将跳转到
+              {redirectType === 'quark'
+                ? '夸克网盘'
+                : redirectType === 'baidu'
+                  ? '百度网盘'
+                  : '迅雷云盘'}
             </DialogTitle>
             <p className="text-xs text-slate-400 mt-1">
               即将打开新的浏览器页签，请确认是否继续
