@@ -383,16 +383,19 @@ export const useStore = create<Store>((set) => ({
 4. **使用 TypeScript** 进行类型安全开发
 5. **使用 `@/` 路径别名** 导入模块（已配置）
 
-## GameSaveCloudDisk Release 代理接口
+## GameSaveCloudDisk 代理接口（Release 更新 + Chrome 内置浏览器）
 
-本站点（线上 `https://www.winvpet.top`）为 GameSaveCloudDisk 提供 GitHub Release 更新代理，解决国内直连 GitHub 下载更新包失败的问题。属**纯新增**接口，不影响现有任何功能。
+本站点（线上 `https://www.winvpet.top`）为 GameSaveCloudDisk 提供两类国内可访问的下载代理，解决国内直连 GitHub / Google CDN 下载失败的问题。属**纯新增**接口，不影响现有任何功能。
 
 | 接口 | 说明 |
 |------|------|
 | `GET /api/gscd-release/latest` | 查询最新/指定版本 Release，返回已重写为本站的下载地址 |
-| `GET\|HEAD /api/gscd-release/download` | 代理下载 ZIP，透传 Range，返回 206 分片 |
+| `GET\|HEAD /api/gscd-release/download` | 代理下载 Release ZIP，透传 Range，返回 206 分片 |
+| `GET /api/gscd-chrome/latest` | 查询 Chrome for Testing 版本与本站下载地址（可选 `?version=` 指定版本） |
+| `GET\|HEAD /api/gscd-chrome/download` | 代理下载 `chrome-win64.zip`，透传 Range，返回 206 分片 |
 
-- 相关代码：`src/app/api/gscd-release/`、`src/lib/gscd-release.ts`
-- 完整说明：[Docs/GameSaveCloudDisk_Release代理接口_v1.0.0.md](Docs/GameSaveCloudDisk_Release代理接口_v1.0.0.md)
-- 可选环境变量见 `.env.example`：`GSCD_PROXY_BASE_URL`、`GITHUB_TOKEN`、`GSCD_PROXY_CHUNK_MB`、`GSCD_PROXY_MODE`
-- 设计要点：Serverless 单次响应体有上限，服务端把任意 Range 收敛为不超过 2MB 的分片（206 + Content-Range），客户端分段下载引擎据此自动续取，整包下载 / 断点续传 / sha256 校验均不受影响
+- 相关代码：`src/app/api/gscd-release/`、`src/lib/gscd-release.ts`、`src/app/api/gscd-chrome/`、`src/lib/gscd-chrome.ts`
+- 完整说明：[Docs/GameSaveCloudDisk_Release代理接口_v1.0.0.md](Docs/GameSaveCloudDisk_Release代理接口_v1.0.0.md)（文档内容版本 v1.1.0，沿用原文件更新）
+- 可选环境变量见 `.env.example`：`GSCD_PROXY_BASE_URL`、`GITHUB_TOKEN`、`GSCD_PROXY_CHUNK_MB`、`GSCD_PROXY_MODE`（**两类代理共用**，Chrome 代理不引入新变量）
+- 设计要点：Serverless 单次响应体有上限，服务端把任意 Range 收敛为不超过 2MB 的分片（206 + Content-Range），客户端按 Content-Range 自动续取，整包下载 / 断点续传 / sha256 校验均不受影响；Chrome 侧客户端（GameSaveCloudDisk ≥ v1.53.0）由此不再直连 `storage.googleapis.com`
+- 安全：版本 / tag / 资产名均做正则白名单，上游地址由固定 CDN 基址拼接并校验最终域名，接口不可被用作开放代理或 SSRF 跳板
