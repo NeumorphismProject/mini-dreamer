@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   Sparkles,
   ArrowRight,
@@ -8,19 +9,39 @@ import {
   Film,
   Wrench,
   Gamepad2,
-  Workflow,
   Check,
   Store,
   AppWindow,
   Gauge,
   Layers,
-  Share2,
-  SlidersHorizontal,
   Cpu,
+  Cloud,
+  CirclePlay,
 } from 'lucide-react';
 
-// 明星工具：DLSS 5（重点推荐）
+// 首页重点推荐产品
 const featuredTools = [
+  {
+    key: 'DLVPlayer',
+    name: 'DLVPlayer（大力画质播放器）',
+    tagline: '网盘同步 · 云端直连 · AI 画质增强',
+    description:
+      '面向高清观影体验的桌面播放器，支持网盘资源同步与云端直连播放，并兼容 NVIDIA DLSS 画质增强。',
+    features: [
+      { icon: Cloud, text: '同步网盘资源，便捷管理观影内容' },
+      { icon: CirclePlay, text: '云端资源直连播放，无需等待完整下载' },
+      { icon: Sparkles, text: 'AI 画质增强，提升高清观影体验' },
+      { icon: Gauge, text: '支持 NVIDIA DLSS 画质增强' },
+    ],
+    imageSrc: '/dlvplayer-brand.png',
+    href: '/shop/tools?category=%E5%B8%B8%E7%94%A8%E5%B7%A5%E5%85%B7',
+    cta: '前往常用工具',
+    accent: 'from-cyan-400 to-violet-500',
+    shadow: 'shadow-cyan-500/20',
+    border: 'hover:border-cyan-400/50',
+    badge: '主推产品',
+    badgeClass: 'bg-cyan-500/10 text-cyan-200 border-cyan-400/25',
+  },
   {
     key: 'DLSS5-Swapper',
     name: 'DLSS 5 帧生成工具',
@@ -41,27 +62,7 @@ const featuredTools = [
     badge: '游戏增强',
     badgeClass: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
   },
-  {
-    key: 'ComfyUI',
-    name: 'ComfyUI AI 创作工具',
-    tagline: 'AI 短剧与视觉创作工作台',
-    description:
-      'ComfyUI 以节点式可视化工作流，让 AI 图像与短剧生成全程可控：从分镜画面到角色一致，每个模型与参数都清晰可见、随心调整。',
-    features: [
-      { icon: Workflow, text: '节点式可视化工作流，无限画布自由搭建' },
-      { icon: Film, text: 'AI 短剧分镜与画面生成，高效创作' },
-      { icon: SlidersHorizontal, text: '全参数可控，每个处理步骤都可检查' },
-      { icon: Share2, text: '工作流一键保存复用，社区模板随时开箱' },
-    ],
-    href: '/shop/tools?category=ComfyUI',
-    cta: '进入 ComfyUI 工具',
-    accent: 'from-pink-500 to-rose-500',
-    shadow: 'shadow-pink-500/25',
-    border: 'hover:border-pink-500/60',
-    badge: 'AI 创作',
-    badgeClass: 'bg-pink-500/15 text-pink-300 border-pink-500/30',
-  },
-];
+] as const;
 
 // 工具商城全部分类
 const shopCategories = [
@@ -109,8 +110,8 @@ export function MainSection() {
             抽象吧应用
           </h1>
           <p className="text-lg sm:text-xl text-slate-300/90 leading-8 mb-10">
-            以<strong className="text-purple-300">工具商城</strong>为核心，聚合游戏增强与 AI 创作精选工具，
-            同时提供自研应用
+            以<strong className="text-cyan-300">DLVPlayer（大力画质播放器）</strong>为主推产品，
+            聚合实用工具与游戏增强内容，并提供自研应用
           </p>
 
           {/* 主 CTA：前往工具商城 */}
@@ -137,13 +138,13 @@ export function MainSection() {
         <div id="features" className="mx-auto mt-24 max-w-6xl scroll-mt-24">
           <div className="text-center mb-10">
             <p className="text-xs uppercase tracking-[0.24em] text-slate-400 mb-2">明星工具</p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white">两大王牌工具，带你进阶</h2>
+            <h2 className="text-3xl sm:text-4xl font-bold text-white">主推产品与精选工具</h2>
             <p className="mt-3 text-sm text-slate-400">来自工具商城的精选力作，点击直达对应分类</p>
           </div>
 
           <div className="grid gap-8 lg:grid-cols-2">
             {featuredTools.map((tool) => {
-              const Icon = tool.key === 'ComfyUI' ? Workflow : Gamepad2;
+              const Icon = Gamepad2;
               return (
                 <div
                   key={tool.key}
@@ -153,8 +154,18 @@ export function MainSection() {
                   <div className={`absolute -top-24 -right-24 h-56 w-56 rounded-full bg-gradient-to-br ${tool.accent} opacity-10 blur-3xl transition group-hover:opacity-20`} />
 
                   <div className="flex items-center gap-4 mb-5">
-                    <div className={`flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br ${tool.accent} text-white shadow-lg ${tool.shadow} transition group-hover:scale-105`}>
-                      <Icon className="h-8 w-8" />
+                    <div className={`relative flex h-16 w-16 flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br ${tool.accent} text-white shadow-lg ${tool.shadow} transition group-hover:scale-105`}>
+                      {tool.key === 'DLVPlayer' ? (
+                        <Image
+                          src="/dlvplayer-brand/dlvplayer-icon.png"
+                          alt=""
+                          width={64}
+                          height={64}
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <Icon className="h-8 w-8" />
+                      )}
                     </div>
                     <div className="flex-1 min-w-0">
                       <span className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-semibold ${tool.badgeClass} mb-1.5`}>
@@ -164,6 +175,18 @@ export function MainSection() {
                       <p className="text-sm text-purple-300/80 font-medium">{tool.tagline}</p>
                     </div>
                   </div>
+
+                  {tool.key === 'DLVPlayer' && (
+                    <div className="relative mb-6 h-44 overflow-hidden rounded-2xl border border-cyan-300/10 bg-[#05070f]">
+                      <Image
+                        src={tool.imageSrc}
+                        alt="DLVPlayer（大力画质播放器）品牌主视觉"
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 560px"
+                        className="object-contain"
+                      />
+                    </div>
+                  )}
 
                   <p className="text-sm text-slate-300/90 leading-relaxed mb-6">
                     {tool.description}
@@ -185,6 +208,12 @@ export function MainSection() {
                       );
                     })}
                   </ul>
+
+                  {tool.key === 'DLVPlayer' && (
+                    <p className="mb-5 text-[11px] leading-relaxed text-slate-500">
+                      NVIDIA、DLSS 为 NVIDIA Corporation 的商标或注册商标。DLVPlayer 与 NVIDIA 无隶属或合作关系。
+                    </p>
+                  )}
 
                   <Link
                     href={tool.href}
