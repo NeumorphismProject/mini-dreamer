@@ -33,7 +33,6 @@ const featuredTools = [
       { icon: Sparkles, text: 'AI 画质增强，提升高清观影体验' },
       { icon: Gauge, text: '支持 NVIDIA DLSS 画质增强' },
     ],
-    imageSrc: '/dlvplayer-brand.png',
     href: '/shop/tools?category=%E5%B8%B8%E7%94%A8%E5%B7%A5%E5%85%B7',
     cta: '前往常用工具',
     accent: 'from-cyan-400 to-violet-500',
@@ -175,18 +174,6 @@ export function MainSection() {
                       <p className="text-sm text-purple-300/80 font-medium">{tool.tagline}</p>
                     </div>
                   </div>
-
-                  {tool.key === 'DLVPlayer' && (
-                    <div className="relative mb-6 h-44 overflow-hidden rounded-2xl border border-cyan-300/10 bg-[#05070f]">
-                      <Image
-                        src={tool.imageSrc}
-                        alt="DLVPlayer（大力画质播放器）品牌主视觉"
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 560px"
-                        className="object-contain"
-                      />
-                    </div>
-                  )}
 
                   <p className="text-sm text-slate-300/90 leading-relaxed mb-6">
                     {tool.description}
