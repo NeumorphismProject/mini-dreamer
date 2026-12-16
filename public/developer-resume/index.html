@@ -181,11 +181,39 @@
   }
 
   @media print{
-    body{background:#fff;padding:0;font-size:10pt;line-height:1.5;}
-    .sheet{width:auto;box-shadow:none;border-radius:0;padding:0;}
-    .entry{page-break-inside:avoid;break-inside:avoid;}
-    ol.items > li{page-break-inside:avoid;break-inside:avoid;}
-    @page{size:A4;margin:13mm 15mm;}
+    body{
+      width:186mm;
+      margin:0 auto;
+      background:#fff;
+      padding:0;
+      font-size:10pt;
+      line-height:1.4;
+    }
+    .sheet{width:186mm;box-shadow:none;border-radius:0;padding:0;}
+    h2.sec{
+      font-size:14px;
+      margin:12px 0 5px;
+      padding-bottom:2px;
+      break-after:avoid-page;
+      page-break-after:avoid;
+    }
+    .entry,.entry:first-of-type{
+      margin-top:8px;
+      break-inside:auto;
+      page-break-inside:auto;
+    }
+    .entry-top{break-after:avoid-page;page-break-after:avoid;}
+    .entry-top .name{font-size:10pt;}
+    .entry-top .time,.entry-sub,.meta,.lead,ol.items .tech{font-size:8.7pt;}
+    ul.skills li{margin-top:2px;}
+    ol.items{margin-top:2px;}
+    ol.items > li{
+      margin-top:3px;
+      padding-left:16px;
+      break-inside:auto;
+      page-break-inside:auto;
+    }
+    @page{size:A4;margin:8mm 12mm;}
   }
   </style>
   <style>

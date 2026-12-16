@@ -102,21 +102,23 @@ export function MainSection() {
       <div className="container mx-auto px-4 py-20 sm:py-24">
         {/* ============ Hero 区域 ============ */}
         <div className="mx-auto max-w-4xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-purple-400/25 bg-purple-500/10 px-4 py-2 text-sm font-semibold text-purple-100 shadow-sm shadow-purple-500/10 mb-8">
-            <Sparkles className="h-4 w-4 text-purple-200" />
-            <span>工具商城 · 精品工具精选</span>
-          </div>
+          <div className="mb-8 flex flex-wrap items-center justify-center gap-3">
+            <div className="inline-flex items-center gap-2 rounded-full border border-purple-400/25 bg-purple-500/10 px-4 py-2 text-sm font-semibold text-purple-100 shadow-sm shadow-purple-500/10">
+              <Sparkles className="h-4 w-4 text-purple-200" />
+              <span>工具商城 · 精品工具精选</span>
+            </div>
 
-          <Link
-            href="/developer-resume/index.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-sm font-medium text-slate-200 shadow-lg shadow-black/10 backdrop-blur transition hover:border-cyan-300/40 hover:bg-white/10 hover:text-white"
-          >
-            <BriefcaseBusiness className="h-4 w-4 text-cyan-300" />
-            <span>开发者简历</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
-          </Link>
+            <Link
+              href="/developer-resume/index.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-sm font-medium text-slate-200 shadow-lg shadow-black/10 backdrop-blur transition hover:border-cyan-300/40 hover:bg-white/10 hover:text-white"
+            >
+              <BriefcaseBusiness className="h-4 w-4 text-cyan-300" />
+              <span>开发者简历</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
+            </Link>
+          </div>
 
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-tight text-white mb-6">
             抽象吧应用
