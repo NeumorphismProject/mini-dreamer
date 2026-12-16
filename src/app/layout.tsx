@@ -1,31 +1,27 @@
 import type { Metadata } from 'next';
 import { ThemeProvider } from '@/components/layout';
 import { Toaster } from '@/components/ui/sonner';
+import { siteConfig } from '@/lib/site';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: {
-    default: '抽象吧应用',
+    default: siteConfig.title,
     template: '%s | 抽象吧应用',
   },
-  description:
-    '抽象吧应用 - 拥有丰富的桌面应用与辅助工具，包括桌宠应用、自动剪辑工具等，所有应用均可免费下载使用',
-  keywords: [
-    '抽象吧应用',
-    '桌面宠物',
-    '自动剪辑工具',
-    'Windows应用',
-    'Tauri',
-    '语音互动',
-    '角色进化',
-    '桌面美化',
-    '虚拟宠物',
-    '自定义角色',
-  ],
+  description: siteConfig.description,
   authors: [{ name: '抽象吧应用' }],
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
   },
 };
 
