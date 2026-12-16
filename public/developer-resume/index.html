@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="开发者简历">
+  <title>开发者简历</title>
+  <style>
+  :root{
+    --ink:#22282f;
+    --ink-soft:#3d454e;
+    --gray:#5d6670;
+    --light:#8a939d;
+    --accent:#1f4a7a;
+    --accent-soft:#8fa8c4;
+    --rule:#c9d6e4;
+    --page-w:210mm;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",-apple-system,"Helvetica Neue",sans-serif;
+    color:var(--ink);
+    background:#eef1f5;
+    line-height:1.55;
+    font-size:13.6px;
+    padding:24px 12px 40px;
+  }
+  .sheet{
+    width:var(--page-w);
+    max-width:100%;
+    margin:0 auto;
+    background:#fff;
+    padding:14mm 17mm 15mm;
+    box-shadow:0 2px 22px rgba(23,38,56,.13);
+    border-radius:2px;
+  }
+
+  /* ============ 抬头 ============ */
+  .hd{padding-bottom:7px;border-bottom:1.6px solid var(--accent);}
+  .hd h1{
+    font-size:25px;
+    letter-spacing:3px;
+    color:var(--accent);
+    font-weight:700;
+    line-height:1.25;
+  }
+  .hd .intent{
+    margin-top:3px;
+    font-size:13px;
+    color:var(--gray);
+    letter-spacing:.4px;
+  }
+  .hd .mail{
+    margin-top:2px;
+    font-size:12.5px;
+    color:var(--light);
+    word-break:break-all;
+  }
+
+  /* ============ 分组标题 ============ */
+  h2.sec{
+    font-size:14.5px;
+    font-weight:700;
+    color:var(--accent);
+    letter-spacing:1.2px;
+    margin:16px 0 6px;
+    padding-bottom:3px;
+    border-bottom:1px solid var(--rule);
+  }
+  h2.sec:first-of-type{margin-top:14px;}
+
+  /* ============ 技能 ============ */
+  ul.skills{list-style:none;}
+  ul.skills li{
+    position:relative;
+    padding-left:13px;
+    margin-top:3px;
+    color:var(--ink-soft);
+    text-align:justify;
+  }
+  ul.skills li::before{
+    content:"";
+    position:absolute;
+    left:2px;top:8px;
+    width:4px;height:4px;
+    background:var(--accent-soft);
+    border-radius:50%;
+  }
+  ul.skills b{color:var(--ink);font-weight:600;}
+
+  /* ============ 经历条目 ============ */
+  .entry{margin-top:11px;}
+  .entry:first-of-type{margin-top:8px;}
+  .entry-top{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:14px;
+  }
+  .entry-top .name{
+    font-size:14px;
+    font-weight:700;
+    color:var(--ink);
+  }
+  .entry-top .name em{font-style:normal;font-weight:400;color:var(--gray);padding:0 4px;}
+  .entry-top .time{
+    flex:0 0 auto;
+    font-size:12px;
+    color:var(--gray);
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+  .entry-sub{
+    font-size:12.3px;
+    color:var(--gray);
+    margin-top:1px;
+  }
+  .lead{
+    margin-top:4px;
+    font-size:12.6px;
+    color:var(--gray);
+    text-align:justify;
+  }
+  .meta{
+    margin-top:2px;
+    font-size:12.2px;
+    color:var(--gray);
+    word-break:break-word;
+  }
+  .meta a{color:var(--gray);text-decoration:none;}
+  .meta.lv{padding-left:14px;}
+
+  ol.items{list-style:none;margin-top:3px;}
+  ol.items > li{
+    position:relative;
+    padding-left:18px;
+    margin-top:4px;
+    color:var(--ink-soft);
+    text-align:justify;
+  }
+  ol.items > li > .no{
+    position:absolute;
+    left:0;top:0;
+    font-weight:700;
+    color:var(--accent);
+    font-variant-numeric:tabular-nums;
+  }
+  ol.items b{color:var(--ink);font-weight:600;}
+  ol.items .tech{
+    display:block;
+    margin-top:2px;
+    padding-left:0;
+    font-size:12.2px;
+    color:var(--gray);
+  }
+  ol.items .tech .lv{padding-left:14px;display:block;}
+
+  /* ============ 其他 ============ */
+  .end-note{
+    margin-top:3px;
+    padding-left:13px;
+    position:relative;
+    color:var(--ink-soft);
+  }
+  .end-note::before{
+    content:"";
+    position:absolute;
+    left:2px;top:8px;
+    width:4px;height:4px;
+    background:var(--accent-soft);
+    border-radius:50%;
+  }
+
+  @media (max-width:760px){
+    body{padding:14px 8px 30px;font-size:13px;}
+    .sheet{padding:18px 15px 22px;}
+    .hd h1{font-size:22px;}
+    .entry-top{flex-wrap:wrap;gap:4px;}
+    .entry-top .time{font-size:11.5px;}
+  }
+
+  @media print{
+    body{background:#fff;padding:0;font-size:10pt;line-height:1.5;}
+    .sheet{width:auto;box-shadow:none;border-radius:0;padding:0;}
+    .entry{page-break-inside:avoid;break-inside:avoid;}
+    ol.items > li{page-break-inside:avoid;break-inside:avoid;}
+    @page{size:A4;margin:13mm 15mm;}
+  }
+  </style>
+  <style>
+    .resume-toolbar {
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(var(--page-w), 100%);
+      margin: 0 auto 12px;
+      padding: 0 2px;
+      color: #536274;
+      font-size: 13px;
+      font-weight: 600;
+      pointer-events: none;
+    }
+    .resume-toolbar button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 999px;
+      padding: 10px 16px;
+      color: #fff;
+      background: linear-gradient(135deg, #1f4a7a, #346997);
+      box-shadow: 0 6px 18px rgba(31,74,122,.24);
+      font: inherit;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .resume-toolbar button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 9px 22px rgba(31,74,122,.3);
+    }
+    .resume-toolbar button:focus-visible {
+      outline: 3px solid #8fa8c4;
+      outline-offset: 3px;
+    }
+    .resume-toolbar svg {
+      width: 16px;
+      height: 16px;
+    }
+    @media print {
+      .resume-toolbar { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="resume-toolbar" aria-label="简历工具栏">
+    <span>开发者简历</span>
+    <button type="button" onclick="window.print()" aria-label="下载或打印为 PDF" title="打开打印窗口后选择“另存为 PDF”">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12m0 0 4-4m-4 4-4-4" />
+        <path d="M5 17v3h14v-3" />
+      </svg>
+      下载 PDF
+    </button>
+  </div><div class="sheet" data-inspector-id="html:df57d618:5" data-doubao-translate-traverse-mark="1">
+
+  <!-- ================= 抬头 ================= -->
+  <header class="hd" data-inspector-id="html:df57d618:6" data-doubao-translate-traverse-mark="1">
+    <p class="intent" data-inspector-id="html:df57d618:8" data-doubao-translate-traverse-mark="1">求职意向：软件开发工程师</p>
+    <p class="mail" data-inspector-id="html:df57d618:9" data-doubao-translate-traverse-mark="1">13052857812@163.com</p>
+  </header>
+
+  <!-- ================= 专业技能 ================= -->
+  <h2 class="sec" data-inspector-id="html:df57d618:10" data-doubao-translate-traverse-mark="1">专业技能</h2>
+  <ul class="skills" data-inspector-id="html:df57d618:11" data-doubao-translate-traverse-mark="1">
+    <li data-inspector-id="html:df57d618:12" data-doubao-translate-traverse-mark="1"><b data-inspector-id="html:df57d618:13">AI 工具栈：</b>TRAE、WorkBuddy、豆包、扣子（Coze）、DeepSeek、Copilot、Cursor、Claude Code、Codex（GPT）</li>
+    <li data-inspector-id="html:df57d618:14" data-doubao-translate-traverse-mark="1"><b data-inspector-id="html:df57d618:15">移动端开发：</b>熟练使用 H5 APP、Hybrid（Android / iOS）、微信小程序</li>
+    <li data-inspector-id="html:df57d618:16" data-doubao-translate-traverse-mark="1"><b data-inspector-id="html:df57d618:17">Web 开发：</b>熟练使用 HTML、JavaScript、CSS、TypeScript</li>
+    <li data-inspector-id="html:df57d618:18" data-doubao-translate-traverse-mark="1"><b data-inspector-id="html:df57d618:19">前端框架：</b>熟练使用 Vue2/3、React、React Native、Redux + Redux Toolkit、Pinia、Nuxt、Next.js、webpack、rollup、lerna</li>
+    <li data-inspector-id="html:df57d618:20" data-doubao-translate-traverse-mark="1"><b data-inspector-id="html:df57d618:21">前端工具：</b>熟练使用 Tailwind、styled-components、Less、Sass，了解 gulp</li>
+    <li data-inspector-id="html:df57d618:22" data-doubao-translate-traverse-mark="1"><b data-inspector-id="html:df57d618:23">后端与数据库：</b>Node.js；熟悉 MySQL、SQL Server、Oracle、SQLite</li>
+    <li data-inspector-id="html:df57d618:24" data-doubao-translate-traverse-mark="1"><b data-inspector-id="html:df57d618:25">版本管理与部署：</b>熟练使用 Git、SVN、Docker、Docker Compose、GitLab、SonarQube、Jenkins、Microsoft Azure、Jira，了解 Kubernetes</li>
+    <li data-inspector-id="html:df57d618:26" data-doubao-translate-traverse-mark="1"><b data-inspector-id="html:df57d618:27">操作系统：</b>基于 Windows、macOS、Ubuntu 开发</li>
+  </ul>
+
+  <!-- ================= 工作经历 ================= -->
+  <h2 class="sec" data-inspector-id="html:df57d618:28" data-doubao-translate-traverse-mark="1">工作经历</h2>
+
+  <!-- 个人自研 -->
+  <section class="entry" data-inspector-id="html:df57d618:29" data-doubao-translate-traverse-mark="1">
+    <div class="entry-top" data-inspector-id="html:df57d618:30" data-doubao-translate-traverse-mark="1">
+      <div class="name" data-inspector-id="html:df57d618:31" data-doubao-translate-traverse-mark="1">个人自研<em data-inspector-id="html:df57d618:32">·</em>独立开发者</div>
+      <div class="time" data-inspector-id="html:df57d618:33" data-doubao-translate-traverse-mark="1">2025.12 – 至今</div>
+    </div>
+    <p class="entry-sub" data-inspector-id="html:df57d618:34" data-doubao-translate-traverse-mark="1">全栈开发（独立完成产品设计、开发与发布）</p>
+    <p class="meta" data-inspector-id="html:df57d618:35" data-doubao-translate-traverse-mark="1">官网：<a href="https://www.winvpet.top/" target="_blank" rel="noopener" data-inspector-id="html:df57d618:36">https://www.winvpet.top/</a></p>
+    <p class="meta" data-inspector-id="html:df57d618:37" data-doubao-translate-traverse-mark="1">技术栈：Vue3、TypeScript、Element Plus、Python、FastAPI、Uvicorn、ComfyUI、yt-dlp、FFmpeg、Docker、Git</p>
+    <ol class="items" data-inspector-id="html:df57d618:38" data-doubao-translate-traverse-mark="1">
+      <li data-inspector-id="html:df57d618:39" data-doubao-translate-traverse-mark="1"><span class="no" data-inspector-id="html:df57d618:40" data-doubao-translate-traverse-mark="1">1.</span><b data-inspector-id="html:df57d618:41" data-doubao-translate-traverse-mark="1">DLVPlayer（大力画质播放器）：</b>面向 Windows、macOS 与移动端的跨平台播放器，核心为集成 DLSS 5 以 AI 神经渲染增强画质，并支持三端投屏到电视，另含内置浏览器、视频下载与存档云备份等功能。
+        <span class="tech" data-inspector-id="html:df57d618:42" data-doubao-translate-traverse-mark="1">开源地址：<a href="https://github.com/AiVisualStoryNote/GameSaveCloudDisk" target="_blank" rel="noopener" data-inspector-id="html:df57d618:43">https://github.com/AiVisualStoryNote/GameSaveCloudDisk</a></span>
+      </li>
+      <li data-inspector-id="html:df57d618:44" data-doubao-translate-traverse-mark="1"><span class="no" data-inspector-id="html:df57d618:45" data-doubao-translate-traverse-mark="1">2.</span><b data-inspector-id="html:df57d618:46" data-doubao-translate-traverse-mark="1">ComfyUI 自动化短剧工厂：</b>以流水线模式自动生成短剧，支持自动搜索与分析网站数据、集成市场常用 AI 工具自动调用、多视频平台自动发布。
+        <span class="tech" data-inspector-id="html:df57d618:47" data-doubao-translate-traverse-mark="1">源码分享（网盘）：https://pan.baidu.com/s/1BkgumoBt-o9rz5Hhc2IIsw?pwd=4g25</span>
+      </li>
+      <li data-inspector-id="html:df57d618:48" data-doubao-translate-traverse-mark="1"><span class="no" data-inspector-id="html:df57d618:49" data-doubao-translate-traverse-mark="1">3.</span><b data-inspector-id="html:df57d618:50" data-doubao-translate-traverse-mark="1">自动化翻译剪辑工具：</b>面向视频平台热点数据分析，提供多国语言自动翻译、智能剪辑、流水线批处理与多平台自动发布，集成各大平台常用 AI 实现全流程自动化。
+        <span class="tech" data-inspector-id="html:df57d618:51" data-doubao-translate-traverse-mark="1">源码分享（网盘）：同上，与第 2 项同一链接</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 微软外派 -->
+  <section class="entry" data-inspector-id="html:df57d618:52" data-doubao-translate-traverse-mark="1">
+    <div class="entry-top" data-inspector-id="html:df57d618:53" data-doubao-translate-traverse-mark="1">
+      <div class="name" data-inspector-id="html:df57d618:54" data-doubao-translate-traverse-mark="1">微软（博彦外派）<em data-inspector-id="html:df57d618:55">·</em>前端开发工程师</div>
+      <div class="time" data-inspector-id="html:df57d618:56" data-doubao-translate-traverse-mark="1">2025.03 – 2025.12</div>
+    </div>
+    <p class="entry-sub" data-inspector-id="html:df57d618:57" data-doubao-translate-traverse-mark="1">SAI 团队</p>
+    <p class="meta" data-inspector-id="html:df57d618:58" data-doubao-translate-traverse-mark="1">技术栈：Vue3、React、ECharts、JavaScript、HTML、CSS、Tailwind</p>
+    <p class="meta" data-inspector-id="html:df57d618:59" data-doubao-translate-traverse-mark="1">代码管理及 CI/CD：GitHub、Jenkins、Docker</p>
+    <ol class="items" data-inspector-id="html:df57d618:60" data-doubao-translate-traverse-mark="1">
+      <li data-inspector-id="html:df57d618:61" data-doubao-translate-traverse-mark="1"><span class="no" data-inspector-id="html:df57d618:62" data-doubao-translate-traverse-mark="1">1.</span><b data-inspector-id="html:df57d618:63" data-doubao-translate-traverse-mark="1">AI 自动化测试平台：</b>通过融入 AI 智能体实现智能化自主网站测试；负责新版本首页、测试用例管理页开发，以及自动化测试页版本升级。</li>
+      <li data-inspector-id="html:df57d618:64" data-doubao-translate-traverse-mark="1"><span class="no" data-inspector-id="html:df57d618:65" data-doubao-translate-traverse-mark="1">2.</span><b data-inspector-id="html:df57d618:66" data-doubao-translate-traverse-mark="1">AI 助手平台：</b>接入多平台 AI 专项服务实现自动辅助工作，用户与平台内各专业智能体沟通即可让其自主完成相关工作；负责首页、AI 聊天页、知识库、记录管理等前端页面开发。</li>
+      <li data-inspector-id="html:df57d618:67" data-doubao-translate-traverse-mark="1"><span class="no" data-inspector-id="html:df57d618:68" data-doubao-translate-traverse-mark="1">3.</span><b data-inspector-id="html:df57d618:69" data-doubao-translate-traverse-mark="1">Bing 搜索引擎广告模块优化维护：</b>负责广告模块功能开发、优化及维护；编写 Python 爬虫定期抓取国内市场 Gain 相关数据辅助团队分析；在 Exp 平台创建功能实验，依据 Revenue 评定功能是否上线。</li>
+    </ol>
+  </section>
+
+  <!-- 企简 -->
+  <section class="entry" data-inspector-id="html:df57d618:70" data-doubao-translate-traverse-mark="1">
+    <div class="entry-top" data-inspector-id="html:df57d618:71" data-doubao-translate-traverse-mark="1">
+      <div class="name" data-inspector-id="html:df57d618:72" data-doubao-translate-traverse-mark="1">苏州企简信息科技有限公司<em data-inspector-id="html:df57d618:73">·</em>前端工程师</div>
+      <div class="time" data-inspector-id="html:df57d618:74" data-doubao-translate-traverse-mark="1">2023.09 – 2024.12</div>
+    </div>
+    <p class="entry-sub" data-inspector-id="html:df57d618:75" data-doubao-translate-traverse-mark="1">产品研发部</p>
+    <p class="lead" data-inspector-id="html:df57d618:76" data-doubao-translate-traverse-mark="1">主要为工厂提供智能化管理方案，产品为 WMS、MES 等。负责 APP 应用开发，必要时兼顾 Web 功能开发。</p>
+    <p class="meta" data-inspector-id="html:df57d618:77" data-doubao-translate-traverse-mark="1">技术栈：Vue3、RuoYi、UniApp、Nvue、JavaScript、HTML、CSS、Sass、Tailwind</p>
+    <p class="meta" data-inspector-id="html:df57d618:78" data-doubao-translate-traverse-mark="1">代码管理及 CI/CD：GitHub、Jenkins、Docker</p>
+    <ol class="items" data-inspector-id="html:df57d618:79" data-doubao-translate-traverse-mark="1">
+      <li data-inspector-id="html:df57d618:80" data-doubao-translate-traverse-mark="1"><span class="no" data-inspector-id="html:df57d618:81" data-doubao-translate-traverse-mark="1">1.</span><b data-inspector-id="html:df57d618:82" data-doubao-translate-traverse-mark="1">多端兼容架构：</b>为审批流程等模块设计并实现多端兼容架构，使其在 APP 与 H5 内嵌企业微信中共用，避免重复开发、降低维护成本、提升开发效率与平台适应性。</li>
+      <li data-inspector-id="html:df57d618:83" data-doubao-translate-traverse-mark="1"><span class="no" data-inspector-id="html:df57d618:84" data-doubao-translate-traverse-mark="1">2.</span><b data-inspector-id="html:df57d618:85" data-doubao-translate-traverse-mark="1">统计图方案与自动化打包：</b>提供 APP 与 Web 统计图开发方案及时间预估，实现 ECharts 树形拓扑图增强数据展示直观性；独立编写 APP 自动化打包脚本，弥补 UniApp 多环境打包欠缺，实现项目统一管理。</li>
+    </ol>
+  </section>
+
+  <!-- EPAM -->
+  <section class="entry" data-inspector-id="html:df57d618:86" data-doubao-translate-traverse-mark="1">
+    <div class="entry-top" data-inspector-id="html:df57d618:87" data-doubao-translate-traverse-mark="1">
+      <div class="name" data-inspector-id="html:df57d618:88" data-doubao-translate-traverse-mark="1">EPAM<em data-inspector-id="html:df57d618:89">·</em>前端开发工程师</div>
+      <div class="time" data-inspector-id="html:df57d618:90" data-doubao-translate-traverse-mark="1">2020.01 – 2023.08</div>
+    </div>
+    <p class="entry-sub" data-inspector-id="html:df57d618:91" data-doubao-translate-traverse-mark="1">前端项目组</p>
+    <p class="lead" data-inspector-id="html:df57d618:92" data-doubao-translate-traverse-mark="1">承接国际客户开发项目，所在部门主要服务宝洁（P&amp;G）相关产品，含 H5 APP、小程序、Web 端后台管理系统与官网。主要项目经历如下：</p>
+    <ol class="items" data-inspector-id="html:df57d618:93" data-doubao-translate-traverse-mark="1">
+      <li data-inspector-id="html:df57d618:94" data-doubao-translate-traverse-mark="1"><span class="no" data-inspector-id="html:df57d618:95" data-doubao-translate-traverse-mark="1">1.</span><b data-inspector-id="html:df57d618:96" data-doubao-translate-traverse-mark="1">北京奔驰项目：</b>以微服务架构实现业务模块化，分油车与电车两大类；前端采用基于 Web Components 的微前端架构，团队负责基于 Nuxt3 面向中国消费者的奔驰电车官网。本人负责研究 SSR、SSG 与 SEO 技术并为团队提供支持，开发个人中心、消息中心、车型选择、订单确认页等业务模块，并为车辆选型页提供性能优化、实现页面间动画流程切换。
+        <span class="tech" data-inspector-id="html:df57d618:97" data-doubao-translate-traverse-mark="1">技术栈：Nuxt3、Vue3、TypeScript、TSX、Pinia、Vitest、Node.js、Vite<span class="lv" data-inspector-id="html:df57d618:98" data-doubao-translate-traverse-mark="1">代码管理：GitHub、Docker、Jenkins、Jira</span></span>
+      </li>
+      <li data-inspector-id="html:df57d618:99" data-doubao-translate-traverse-mark="1"><span class="no" data-inspector-id="html:df57d618:100" data-doubao-translate-traverse-mark="1">2.</span><b data-inspector-id="html:df57d618:101" data-doubao-translate-traverse-mark="1">宝洁 SPA—SKII 柜台 APP（React Native）：</b>应用于 iPad 设备，供柜台销售人员向客户介绍并购买产品；参与肤质选择、人脸照相肤质检测、产品推荐等主要模块。
+        <span class="tech" data-inspector-id="html:df57d618:102" data-doubao-translate-traverse-mark="1">技术栈：React Native、TypeScript、Redux Toolkit、Jest、Webpack<span class="lv" data-inspector-id="html:df57d618:103" data-doubao-translate-traverse-mark="1">代码管理：GitLab、Docker、Jenkins、Microsoft Azure</span></span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 欧软 -->
+  <section class="entry" data-inspector-id="html:df57d618:104" data-doubao-translate-traverse-mark="1">
+    <div class="entry-top" data-inspector-id="html:df57d618:105" data-doubao-translate-traverse-mark="1">
+      <div class="name" data-inspector-id="html:df57d618:106" data-doubao-translate-traverse-mark="1">江苏欧软信息科技有限公司<em data-inspector-id="html:df57d618:107">·</em>开发工程师</div>
+      <div class="time" data-inspector-id="html:df57d618:108" data-doubao-translate-traverse-mark="1">2017.05 – 2019.12</div>
+    </div>
+    <p class="entry-sub" data-inspector-id="html:df57d618:109" data-doubao-translate-traverse-mark="1">开发研发部</p>
+    <p class="lead" data-inspector-id="html:df57d618:110" data-doubao-translate-traverse-mark="1">主要产品为 MES、WMS、IOT，为工厂提供智能化管理方案。负责基于 .NET WPF 的 MES 产品与项目开发、基于 H5 与 Android Native 的 MES 部分功能 APP 开发，管理 2 人前端小组为公司开发 IOT 产品。</p>
+    <ol class="items" data-inspector-id="html:df57d618:111" data-doubao-translate-traverse-mark="1">
+      <li data-inspector-id="html:df57d618:112" data-doubao-translate-traverse-mark="1"><span class="no" data-inspector-id="html:df57d618:113" data-doubao-translate-traverse-mark="1">1.</span><b data-inspector-id="html:df57d618:114" data-doubao-translate-traverse-mark="1">大屏看板：</b>独立设计并全栈开发。实施人员配置第三方接口（按看板 API 开发）并自由拼接后，即可在安卓电视设备中展示大屏统计图看板。
+        <span class="tech" data-inspector-id="html:df57d618:115" data-doubao-translate-traverse-mark="1">技术栈：Vue、SpringBoot、MyBatis、MySQL、Nginx、Android Native</span>
+      </li>
+      <li data-inspector-id="html:df57d618:116" data-doubao-translate-traverse-mark="1"><span class="no" data-inspector-id="html:df57d618:117" data-doubao-translate-traverse-mark="1">2.</span><b data-inspector-id="html:df57d618:118" data-doubao-translate-traverse-mark="1">ESOP 与看板（.NET WPF + Android Hybrid）：</b>带领小组基于公司内部开发平台，优化与修复 ESOP PC 端文档管理、客户端管理、模板管理、模板自动发布等模块；负责 ESOP 与看板 Android APP 的界面设计、框架搭建与开发。
+        <span class="tech" data-inspector-id="html:df57d618:119" data-doubao-translate-traverse-mark="1">技术栈：Android Hybrid、H5、CSS3、JS、ECharts、Java、XML、Weex、WPF</span>
+      </li>
+      <li data-inspector-id="html:df57d618:120" data-doubao-translate-traverse-mark="1"><span class="no" data-inspector-id="html:df57d618:121" data-doubao-translate-traverse-mark="1">3.</span><b data-inspector-id="html:df57d618:122" data-doubao-translate-traverse-mark="1">其他项目：</b>在阿里云 ECS 上通过 Docker、GitLab、GitLab-Runner 搭建基础版可持续化部署环境并负责后续运维升级；负责公司基于 Java、Vue 的新产品 IOT 开发，以及新版 ESOP 的设计与开发。</li>
+    </ol>
+  </section>
+
+  <!-- ================= 开源项目及作品 ================= -->
+  <h2 class="sec" data-inspector-id="html:df57d618:123" data-doubao-translate-traverse-mark="1">开源项目及作品</h2>
+
+  <section class="entry" data-inspector-id="html:df57d618:124" data-doubao-translate-traverse-mark="1">
+    <div class="entry-top" data-inspector-id="html:df57d618:125" data-doubao-translate-traverse-mark="1">
+      <div class="name" data-inspector-id="html:df57d618:126" data-doubao-translate-traverse-mark="1">掘金博客<em data-inspector-id="html:df57d618:127">·</em>博主</div>
+      <div class="time" data-inspector-id="html:df57d618:128" data-doubao-translate-traverse-mark="1">2023.10 – 至今</div>
+    </div>
+    <p class="entry-sub" data-inspector-id="html:df57d618:129" data-doubao-translate-traverse-mark="1">前端与 AI 技术分享　|　<a href="https://juejin.cn/user/2225067266948141" target="_blank" rel="noopener" style="color:#5d6670;text-decoration:none;" data-inspector-id="html:df57d618:130">https://juejin.cn/user/2225067266948141</a></p>
+    <ul class="skills" data-inspector-id="html:df57d618:131" data-doubao-translate-traverse-mark="1">
+      <li data-inspector-id="html:df57d618:132" data-doubao-translate-traverse-mark="1">主要分享前端开发与人工智能相关技术文章，涵盖移动应用开发、Web 网站开发、React 与 Vue 等前端框架，以及人工智能训练技术；并通过与技术社区的持续互动交流获取反馈，不断提升专业水平。</li>
+    </ul>
+  </section>
+
+  <section class="entry" data-inspector-id="html:df57d618:133" data-doubao-translate-traverse-mark="1">
+    <div class="entry-top" data-inspector-id="html:df57d618:134" data-doubao-translate-traverse-mark="1">
+      <div class="name" data-inspector-id="html:df57d618:135" data-doubao-translate-traverse-mark="1">DLVPlayer（大力画质播放器）<em data-inspector-id="html:df57d618:136">·</em>独立开发者</div>
+      <div class="time" data-inspector-id="html:df57d618:137" data-doubao-translate-traverse-mark="1">2026.10 – 至今</div>
+    </div>
+    <p class="entry-sub" data-inspector-id="html:df57d618:138" data-doubao-translate-traverse-mark="1">跨平台画质增强播放器</p>
+    <p class="meta" data-inspector-id="html:df57d618:139" data-doubao-translate-traverse-mark="1">官网：<a href="https://www.winvpet.top/" target="_blank" rel="noopener" data-inspector-id="html:df57d618:140">https://www.winvpet.top/</a></p>
+    <p class="meta" data-inspector-id="html:df57d618:141" data-doubao-translate-traverse-mark="1">开源地址：<a href="https://github.com/AiVisualStoryNote/GameSaveCloudDisk" target="_blank" rel="noopener" data-inspector-id="html:df57d618:142">https://github.com/AiVisualStoryNote/GameSaveCloudDisk</a></p>
+    <ul class="skills" data-inspector-id="html:df57d618:143" data-doubao-translate-traverse-mark="1">
+      <li data-inspector-id="html:df57d618:144" data-doubao-translate-traverse-mark="1"><b data-inspector-id="html:df57d618:145">项目简介：</b>面向 Windows、macOS 及移动设备的跨平台画质增强播放器，核心能力为集成 DLSS 5 神经渲染滤镜，实现视频画质增强；支持三端投屏到电视，并提供内置浏览器与在线播放、多平台视频解析下载、插件化扩展、游戏存档网盘备份与软件自动更新等能力。</li>
+    </ul>
+    <p class="meta" data-inspector-id="html:df57d618:146" data-doubao-translate-traverse-mark="1">技术栈：Vue3、Element Plus、TypeScript、Python 3.13、FastAPI、Uvicorn、SQLite、yt-dlp、FFmpeg、PyInstaller、嵌入式 Chromium（CDP）</p>
+  </section>
+
+  <!-- ================= 教育经历 ================= -->
+  <h2 class="sec" data-inspector-id="html:df57d618:147" data-doubao-translate-traverse-mark="1">教育经历</h2>
+  <section class="entry" data-inspector-id="html:df57d618:148" data-doubao-translate-traverse-mark="1">
+    <div class="entry-top" data-inspector-id="html:df57d618:149" data-doubao-translate-traverse-mark="1">
+      <div class="name" data-inspector-id="html:df57d618:150" data-doubao-translate-traverse-mark="1">南京师范大学中北学院</div>
+      <div class="time" data-inspector-id="html:df57d618:151" data-doubao-translate-traverse-mark="1">2014.09 – 2016.07</div>
+    </div>
+    <p class="entry-sub" data-inspector-id="html:df57d618:152" data-doubao-translate-traverse-mark="1">计算机科学与技术 · 本科　|　南京</p>
+    <ul class="skills" data-inspector-id="html:df57d618:153" data-doubao-translate-traverse-mark="1">
+      <li data-inspector-id="html:df57d618:154" data-doubao-translate-traverse-mark="1">曾获院优秀干部、三好学生、中国移动百万青年校园创业先锋奖第三名、南京师范大学中北学院优秀毕业生等荣誉。</li>
+    </ul>
+  </section>
+
+  <!-- ================= 其他 ================= -->
+  <h2 class="sec" data-inspector-id="html:df57d618:155" data-doubao-translate-traverse-mark="1">其他</h2>
+  <p class="end-note" data-inspector-id="html:df57d618:156" data-doubao-translate-traverse-mark="1">语言：英语（CET-4）</p>
+
+</div></body>
+</html>
